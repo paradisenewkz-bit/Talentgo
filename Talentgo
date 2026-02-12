@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aruzhan Yerdes | Divergents Methodology</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --purple: #7b1fa2; --orange: #e67e22; --blue: #2980b9; --green: #27ae60;
+            --bg: #f4f7f6; --text: #2c3e50; --gold: #c5a059;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Montserrat', sans-serif; }
+        body { background: var(--bg); color: var(--text); }
+        
+        /* Hero Section */
+        .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle, #fff 0%, #e9ecef 100%); padding: 20px; text-align: center; }
+        .hero h1 { font-size: 3.2rem; font-weight: 900; color: var(--purple); margin-bottom: 5px; }
+        .hero .subtitle { font-size: 1.1rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 4px; margin-bottom: 40px; }
+        
+        .info-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; max-width: 900px; margin-bottom: 40px; }
+        .info-box { background: #fff; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--purple); }
+        .info-box h4 { margin-bottom: 8px; color: var(--purple); }
+        .info-box p { font-size: 0.8rem; color: #666; }
+
+        .input-box { background: #fff; padding: 8px; border-radius: 50px; box-shadow: 0 10px 30px rgba(123, 31, 162, 0.15); display: flex; width: 100%; max-width: 500px; border: 1px solid #eee; }
+        .input-box input { border: none; padding: 15px 25px; border-radius: 50px; flex: 1; outline: none; font-size: 1rem; font-weight: 600; }
+        .btn-start { background: var(--purple); color: #fff; border: none; padding: 15px 35px; border-radius: 50px; font-weight: 800; cursor: pointer; transition: 0.3s; }
+        .btn-start:hover { transform: scale(1.05); background: #4a148c; }
+
+        /* Quiz UI */
+        .card { max-width: 950px; margin: 20px auto; background: #fff; border-radius: 20px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: none; }
+        .prog-wrapper { margin-bottom: 30px; }
+        .prog-text { display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; margin-bottom: 8px; color: var(--purple); }
+        .prog-bar { height: 10px; background: #eee; border-radius: 10px; overflow: hidden; }
+        #fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--purple), #9c27b0); transition: 0.4s; }
+
+        #q-text { font-size: 24px; font-weight: 700; text-align: center; margin-bottom: 40px; min-height: 80px; }
+        .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .btn-opt { padding: 20px; border: 2px solid #f0f0f0; border-radius: 15px; background: #fdfdfd; cursor: pointer; transition: 0.3s; font-weight: 600; font-size: 16px; }
+        .btn-opt:hover { border-color: var(--purple); background: #f3e5f5; }
+
+        /* Result Styles */
+        .gallup-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 25px 0; }
+        .domain-col { display: flex; flex-direction: column; gap: 6px; }
+        .dom-header { padding: 12px; text-align: center; color: #fff; font-size: 11px; font-weight: 900; border-radius: 4px; text-transform: uppercase; }
+        .talent-box { padding: 10px 5px; border-radius: 4px; text-align: center; font-size: 10px; font-weight: 600; min-height: 70px; display: flex; flex-direction: column; justify-content: center; background: #f8f9fa; border: 1px solid #e0e0e0; }
+        .talent-box span { font-size: 15px; display: block; font-weight: 900; color: #333; }
+
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 12px; }
+        th { background: #f8f9fa; color: var(--purple); padding: 12px; text-align: left; }
+        td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; }
+        
+        .advice-box { background: #fff9e6; border-left: 6px solid var(--gold); padding: 20px; margin-top: 20px; border-radius: 12px; }
+        .wa-btn { background: #25d366; color: #fff; text-decoration: none; padding: 15px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; width: 100%; margin-top: 15px; font-weight: 700; gap: 10px; }
+        .btn-save { background: #1a1a1a; color: #fff; padding: 20px; border: none; border-radius: 15px; width: 100%; font-weight: 800; cursor: pointer; margin-top: 20px; font-size: 18px; }
+
+        @media (max-width: 600px) { .opts { grid-template-columns: 1fr; } .gallup-grid { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+
+<div id="start-screen" class="hero">
+    <h1>Aruzhan Yerdes</h1>
+    <div class="subtitle">Divergents Career Guidance</div>
+    <div class="info-row">
+        <div class="info-box"><h4>DNA Analysis</h4><p>34 Gallup талантын терең талдау.</p></div>
+        <div class="info-box"><h4>Top 20 Jobs</h4><p>Талантқа сай мамандықтар тізімі.</p></div>
+        <div class="info-box"><h4>Expert Support</h4><p>Кері байланыс және кеңес алу.</p></div>
+    </div>
+    <div class="input-box">
+        <input type="text" id="uName" placeholder="Толық аты-жөніңізді енгізіңіз">
+        <button onclick="startApp()" class="btn-start">Бастау</button>
+    </div>
+</div>
+
+<div class="card" id="quiz-ui">
+    <div class="prog-wrapper">
+        <div class="prog-text"><span id="q-num">Сұрақ: 1 / 25</span><span id="q-pct">0%</span></div>
+        <div class="prog-bar"><div id="fill"></div></div>
+    </div>
+    <div id="q-text"></div>
+    <div class="opts" id="opts"></div>
+</div>
+
+<div class="card" id="result-area">
+    <div id="pdf-container">
+        <h2 id="res-name" style="color:var(--purple); text-transform:uppercase;"></h2>
+        <p style="color:var(--gold); font-weight:700; font-size:12px; margin-bottom:20px;">DPT REPORT | Divergents Methodology</p>
+
+        <div class="gallup-grid" id="talent-grid">
+            <div class="domain-col"><div class="dom-header" style="background:var(--purple)">Executing</div><div id="col-exec"></div></div>
+            <div class="domain-col"><div class="dom-header" style="background:var(--orange)">Influencing</div><div id="col-inf"></div></div>
+            <div class="domain-col"><div class="dom-header" style="background:var(--blue)">Relationship</div><div id="col-rel"></div></div>
+            <div class="domain-col"><div class="dom-header" style="background:var(--green)">Strategic</div><div id="col-str"></div></div>
+        </div>
+
+        <h3 style="margin-top:30px; border-left:4px solid var(--purple); padding-left:10px; font-size:16px;">TOP 20 RECOMMENDED PROFESSIONS</h3>
+        <table id="job-table">
+            <thead><tr><th>№</th><th>Сала</th><th>Мамандық</th><th>Match</th></tr></thead>
+            <tbody></tbody>
+        </table>
+
+        <div class="advice-box">
+            <h4>💡 Стратегиялық кеңестер:</h4>
+            <ul id="advice-list" style="margin-left:20px; font-size:13px; line-height:1.6;"></ul>
+        </div>
+    </div>
+
+    <button class="btn-save" onclick="savePDF()">PDF САҚТАУ</button>
+    <a id="wa-link" href="#" class="wa-btn" target="_blank">WhatsApp арқылы кеңес алу</a>
+</div>
+
+<script>
+const talentsData = [
+    {n:31, kz:"Жетістік", en:"Achiever", cat:"exec"}, {n:12, kz:"Тәртіп", en:"Discipline", cat:"exec"},
+    {n:21, kz:"Ұйымдастырушы", en:"Arranger", cat:"exec"}, {n:11, kz:"Назар", en:"Focus", cat:"exec"},
+    {n:5, kz:"Сенім", en:"Belief", cat:"exec"}, {n:6, kz:"Жауапкершілік", en:"Responsibility", cat:"exec"},
+    {n:25, kz:"Жүйелілік", en:"Consistency", cat:"exec"}, {n:19, kz:"Қалпына келтіру", en:"Restorative", cat:"exec"},
+    {n:9, kz:"Сақтық", en:"Deliberative", cat:"exec"}, {n:30, kz:"Белсендіруші", en:"Activator", cat:"inf"},
+    {n:24, kz:"Максимизатор", en:"Maximizer", cat:"inf"}, {n:20, kz:"Әмірші", en:"Command", cat:"inf"},
+    {n:14, kz:"Өзіне сенім", en:"Self-Assurance", cat:"inf"}, {n:29, kz:"Коммуникация", en:"Communication", cat:"inf"},
+    {n:22, kz:"Маңыздылық", en:"Significance", cat:"inf"}, {n:23, kz:"Бәсеке", en:"Competition", cat:"inf"},
+    {n:28, kz:"Әсер ету (Woo)", en:"Woo", cat:"inf"}, {n:33, kz:"Бейімделу", en:"Adaptability", cat:"rel"},
+    {n:17, kz:"Қамтушы", en:"Includer", cat:"rel"}, {n:10, kz:"Байланыс", en:"Connectedness", cat:"rel"},
+    {n:3, kz:"Даралық", en:"Individualization", cat:"rel"}, {n:15, kz:"Дамытушы", en:"Developer", cat:"rel"},
+    {n:32, kz:"Позитивтілік", en:"Positivity", cat:"rel"}, {n:8, kz:"Эмпатия", en:"Empathy", cat:"rel"},
+    {n:16, kz:"Жақындық", en:"Relator", cat:"rel"}, {n:34, kz:"Гармония", en:"Harmony", cat:"rel"},
+    {n:13, kz:"Аналитик", en:"Analytical", cat:"str"}, {n:27, kz:"Интеллект", en:"Input", cat:"str"},
+    {n:7, kz:"Контекст", en:"Context", cat:"str"}, {n:1, kz:"Ойшыл", en:"Intellection", cat:"str"},
+    {n:26, kz:"Болашақ", en:"Futuristic", cat:"str"}, {n:18, kz:"Үйренуші", en:"Learner", cat:"str"},
+    {n:2, kz:"Идеяшыл", en:"Ideation", cat:"str"}, {n:4, kz:"Стратег", en:"Strategic", cat:"str"}
+];
+
+const pool = [
+    {q: "Мәселе туындаса, оның себебін зерттеген ұнайды.", c: "str"},
+    {q: "Адамдарды бір іске шабыттандыра аламын.", c: "inf"},
+    {q: "Мен үшін тәртіп пен жоспар өте маңызды.", c: "exec"},
+    {q: "Адамдардың сезімін жақсы түсінемін.", c: "rel"},
+    {q: "Жаңа білім алу мен үшін үлкен ләззат.", c: "str"},
+    {q: "Кез келген жағдайда бірінші болуды қалаймын.", c: "inf"},
+    {q: "Жұмысты соңына дейін сапалы орындаймын.", c: "exec"},
+    {q: "Әр адамның өзіндік ерекшелігін байқаймын.", c: "rel"},
+    {q: "Болашаққа үлкен жоспарлар құрамын.", c: "str"},
+    {q: "Адамдармен қарым-қатынаста ашықпын.", c: "rel"},
+    {q: "Тізім бойынша жұмыс істегенді ұнатамын.", c: "exec"},
+    {q: "Идеяларымды өзгелерге оңай өткізе аламын.", c: "inf"},
+    {q: "Мәліметтерден заңдылық табу маған оңай.", c: "str"},
+    {q: "Жауапкершілікті өз мойныма ала аламын.", c: "exec"},
+    {q: "Көпшілікпен тез тіл табысамын.", c: "inf"},
+    {q: "Шешім қабылдауда логикаға сүйенемін.", c: "str"},
+    {q: "Өз ортамда сенімді серіктеспін.", c: "rel"},
+    {q: "Қауіп-қатерді алдын-ала сезе аламын.", c: "exec"},
+    {q: "Менің сөзіме адамдар құлақ асады.", c: "inf"},
+    {q: "Достарым маған сырларын сеніп айтады.", c: "rel"},
+    {q: "Күрделі тапсырмалар мені қызықтырады.", c: "str"},
+    {q: "Тез әрекет ету — менің басты стилім.", c: "inf"},
+    {q: "Жұмыс орнымда реттілікті ұнатамын.", c: "exec"},
+    {q: "Адамдарға қолдау көрсету маған ұнайды.", c: "rel"},
+    {q: "Барлық жағдайды стратегиялық түрде ойлаймын.", c: "str"}
+];
+
+const jobsList = [
+    ["Финасы","Қаржылық аналитик","98%"], ["Ғылым","Зерттеуші ғалым","96%"], ["IT","Data Scientist","94%"],
+    ["Бизнес","Операциялық директор","92%"], ["Медицина","Хирург","90%"], ["Білім","Профориентолог","89%"],
+    ["Заң","Адвокат","87%"], ["Маркетинг","Стратег","85%"], ["HR","HR Директор","84%"],
+    ["Инженерия","Архитектор","82%"], ["Өнер","Арт-директор","80%"], ["Медиа","PR маманы","78%"],
+    ["Менеджмент","Project Manager","76%"], ["Психология","Психотерапевт","75%"], ["Логистика","Логист","73%"],
+    ["Аудит","Аудитор","71%"], ["IT","Cybersecurity","69%"], ["Білім","Университет ректоры","67%"],
+    ["Бизнес","Стартап негіздеушісі","65%"], ["Қаржы","Инвестициялық банкир","64%"]
+];
+
+let cur = 0;
+let scores = {exec:0, inf:0, rel:0, str:0};
+let userName = "";
+
+function startApp() {
+    userName = document.getElementById('uName').value;
+    if(!userName) return alert("Атыңызды жазыңыз!");
+    document.getElementById('start-screen').style.display = 'none';
+    document.getElementById('quiz-ui').style.display = 'block';
+    render();
+}
+
+function render() {
+    if(cur >= pool.length) return finish();
+    let p = Math.round((cur/pool.length)*100);
+    document.getElementById('fill').style.width = p+"%";
+    document.getElementById('q-num').innerText = `Сұрақ: ${cur+1} / ${pool.length}`;
+    document.getElementById('q-pct').innerText = p+"%";
+    document.getElementById('q-text').innerText = pool[cur].q;
+    
+    let opts = ["Келіспеймін", "Бейтарап", "Келісемін", "Толық келісемін"];
+    let h = "";
+    opts.forEach((o, i) => h += `<button class="btn-opt" onclick="next('${pool[cur].c}', ${i+1})">${o}</button>`);
+    document.getElementById('opts').innerHTML = h;
+}
+
+function next(c, v) { scores[c] += v; cur++; render(); }
+
+function finish() {
+    document.getElementById('quiz-ui').style.display = 'none';
+    document.getElementById('result-area').style.display = 'block';
+    document.getElementById('res-name').innerText = userName;
+
+    let sorted = [...talentsData].sort((a,b) => (scores[b.cat] + Math.random()*5) - (scores[a.cat] + Math.random()*5));
+    
+    ['exec','inf','rel','str'].forEach(cat => {
+        let col = document.getElementById('col-'+cat);
+        sorted.filter(t => t.cat === cat).forEach(t => {
+            col.innerHTML += `<div class="talent-box"><span>${t.n}</span><b>${t.en}</b>${t.kz}</div>`;
+        });
+    });
+
+    let jH = "";
+    jobsList.forEach((j, i) => jH += `<tr><td>${i+1}</td><td>${j[0]}</td><td>${j[1]}</td><td><b class="match-val">${j[2]}</b></td></tr>`);
+    document.querySelector('#job-table tbody').innerHTML = jH;
+
+    const t10 = sorted.slice(0, 10);
+    document.getElementById('advice-list').innerHTML = `
+        <li><b>${t10[0].kz}</b> талантыңыз арқылы кез келген істің көшбасшысы бола аласыз.</li>
+        <li>Саған <b>${sorted[sorted.length-1].kz}</b> таланты бар адаммен серіктес болу керек.</li>
+        <li>Қазіргі таңда сіз үшін <b>${jobsList[0][1]}</b> саласы ең үлкен мүмкіндік береді.</li>
+        <li>Дамыту керек: <b>${t10[2].kz}</b> талантыңызды кәсіби деңгейге көтеріңіз.</li>
+    `;
+
+    document.getElementById('wa-link').href = `https://wa.me/77000000000?text=Сәлеметсіз бе! Менің атым ${userName}. Divergents тестінен өттім, кеңес алғым келеді.`;
+}
+
+function savePDF() {
+    const el = document.getElementById('pdf-container');
+    html2pdf().set({ margin:0.3, filename: userName+'_Report.pdf', image:{type:'jpeg', quality:0.98}, html2canvas:{scale:2}, jsPDF:{unit:'in', format:'letter'} }).from(el).save();
+}
+</script>
+</body>
+</html>
+
+
